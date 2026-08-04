@@ -1,313 +1,298 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Portal | Submit Assignments</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Free Store Review</title>
 
-        body {
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.6;
-        }
+<style>
 
-        /* Header / Hero Section */
-        .hero {
-            background: linear-gradient(rgba(17, 45, 78, 0.8), rgba(17, 45, 78, 0.8)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=80') center/cover;
-            color: white;
-            padding: 80px 20px;
-            text-align: center;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
+body{
 
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-            opacity: 0.9;
-        }
+background:#f6f9fc;
+color:#222;
+}
 
-        /* Main Container */
-        .container {
-            max-width: 800px;
-            margin: -40px auto 40px;
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            position: relative;
-            z-index: 10;
-        }
+.container{
 
-        .section-title {
-            font-size: 1.5rem;
-            color: #112d4e;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 10px;
-        }
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
 
-        /* Form Styling */
-        .form-group {
-            margin-bottom: 20px;
-        }
+.hero{
 
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #4a5568;
-        }
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:50px;
+}
 
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #cbd5e0;
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
+.left{
 
-        .form-control:focus {
-            outline: none;
-            border-color: #3f72af;
-            box-shadow: 0 0 0 3px rgba(63, 114, 175, 0.1);
-        }
+flex:1;
+min-width:320px;
+}
 
-        textarea.form-control {
-            resize: vertical;
-            min-height: 100px;
-        }
+.left h1{
 
-        /* Custom File Upload */
-        .file-upload-wrapper {
-            border: 2px dashed #cbd5e0;
-            border-radius: 6px;
-            padding: 30px;
-            text-align: center;
-            background-color: #f8fafc;
-            transition: background-color 0.3s;
-            cursor: pointer;
-            display: block;
-        }
+font-size:55px;
+line-height:1.1;
+margin-bottom:20px;
+color:#16392e;
+}
 
-        .file-upload-wrapper:hover {
-            background-color: #edf2f7;
-            border-color: #3f72af;
-        }
+.left h1 span{
 
-        .file-upload-wrapper input[type="file"] {
-            display: none;
-        }
+color:#0b8457;
+}
 
-        .file-upload-btn {
-            background: #3f72af;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            display: inline-block;
-            margin-top: 10px;
-            font-weight: 600;
-        }
+.left p{
 
-        /* Submit Button */
-        .submit-btn {
-            width: 100%;
-            background: #112d4e;
-            color: white;
-            padding: 15px;
-            border: none;
-            border-radius: 6px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.1s;
-            margin-top: 20px;
-        }
+font-size:18px;
+line-height:1.8;
+color:#555;
+margin-bottom:35px;
 
-        .submit-btn:hover {
-            background: #0d223a;
-        }
+}
 
-        .submit-btn:disabled {
-            background: #a0aec0;
-            cursor: not-allowed;
-        }
+.features{
 
-        /* Status Alerts */
-        .alert {
-            padding: 15px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            display: none;
-            font-weight: 600;
-            text-align: center;
-        }
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+margin-bottom:40px;
+}
 
-        .alert-success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
+.feature{
 
-        .alert-error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
+background:white;
+padding:18px;
+border-radius:12px;
+box-shadow:0 8px 25px rgba(0,0,0,.07);
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #718096;
-            font-size: 0.9rem;
-        }
+}
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container {
-                margin: 20px;
-                padding: 25px;
-            }
-            .hero {
-                padding: 60px 20px;
-            }
-        }
-    </style>
+.feature h3{
+
+font-size:18px;
+margin-bottom:8px;
+color:#16392e;
+}
+
+.feature p{
+
+font-size:15px;
+color:#666;
+line-height:1.6;
+}
+
+.right{
+
+flex:1;
+min-width:350px;
+}
+
+.form-box{
+
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.10);
+
+}
+
+.form-box h2{
+
+text-align:center;
+margin-bottom:10px;
+color:#16392e;
+}
+
+.form-box p{
+
+text-align:center;
+margin-bottom:25px;
+color:#666;
+}
+
+input{
+
+width:100%;
+padding:16px;
+margin-bottom:18px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+textarea{
+
+width:100%;
+padding:16px;
+height:130px;
+resize:none;
+border:1px solid #ddd;
+border-radius:10px;
+margin-bottom:20px;
+font-size:16px;
+}
+
+button{
+
+width:100%;
+padding:18px;
+border:none;
+background:#16392e;
+color:white;
+font-size:20px;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#0b8457;
+transform:translateY(-3px);
+
+}
+
+.note{
+
+margin-top:18px;
+text-align:center;
+font-size:14px;
+color:#888;
+
+}
+
+.footer{
+
+text-align:center;
+padding:40px;
+color:#666;
+font-size:15px;
+
+}
+
+@media(max-width:900px){
+
+.hero{
+
+flex-direction:column;
+
+}
+
+.left h1{
+
+font-size:40px;
+
+}
+
+.features{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
 </head>
 <body>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <h1>Student Submission Portal</h1>
-        <p>Welcome! Please use this form to upload and submit your latest classwork, assignments, or projects. Ensure your files are clearly named.</p>
-    </header>
+<div class="container">
 
-    <!-- Main Content / Form -->
-    <main class="container">
-        <h2 class="section-title">Assignment Details</h2>
+<div class="hero">
 
-        <!-- Status Message Banner -->
-        <div id="statusAlert" class="alert"></div>
+<div class="left">
 
-        <!-- Form submitting asynchronously via JS -->
-        <form id="assignmentForm" action="https://formsubmit.co/ajax/awotideoluwaseun@gmail.com" method="POST" enctype="multipart/form-data">
-            
-            <!-- FormSubmit Configurations -->
-            <input type="hidden" name="_subject" value="New Student Assignment Submission!">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
+<h1>Book Your <span>FREE</span><br>Store Review</h1>
 
-            <div class="form-group">
-                <label for="fullName">Full Name</label>
-                <input type="text" id="fullName" name="Full Name" class="form-control" placeholder="e.g. John Doe" required>
-            </div>
+<p>
+Want more traffic, higher conversions, and more sales?
 
-            <div class="form-group">
-                <label for="studentId">Student ID / Matric Number</label>
-                <input type="text" id="studentId" name="Student ID" class="form-control" placeholder="e.g. STU-2026-001" required>
-            </div>
+I'll personally review your Shopify, Etsy, Wix, WooCommerce, or eCommerce store and identify what's stopping you from making consistent sales.
+</p>
 
-            <div class="form-group">
-                <label for="submissionType">Submission Type</label>
-                <select id="submissionType" name="Submission Type" class="form-control" required>
-                    <option value="" disabled selected>Select an option...</option>
-                    <option value="Classwork">Classwork</option>
-                    <option value="Take-Home Assignment">Take-Home Assignment</option>
-                    <option value="Final Project">Final Project</option>
-                </select>
-            </div>
+<div class="features">
 
-            <div class="form-group">
-                <label for="courseName">Course / Subject</label>
-                <input type="text" id="courseName" name="Course Name" class="form-control" placeholder="e.g. Introduction to Computer Science" required>
-            </div>
+<div class="feature">
+<h3>✓ Homepage Review</h3>
+<p>Improve trust, branding and first impressions.</p>
+</div>
 
-            <div class="form-group">
-                <label>Upload Your Work</label>
-                <label class="file-upload-wrapper" for="fileUpload">
-                    <p id="fileText">Drag and drop your file here, or click to browse</p>
-                    <span class="file-upload-btn">Choose File</span>
-                    <input type="file" id="fileUpload" name="Attachment" required>
-                </label>
-            </div>
+<div class="feature">
+<h3>✓ Conversion Audit</h3>
+<p>Discover why visitors aren't becoming customers.</p>
+</div>
 
-            <div class="form-group">
-                <label for="comments">Additional Comments (Optional)</label>
-                <textarea id="comments" name="Comments" class="form-control" placeholder="Any notes for the instructor..."></textarea>
-            </div>
+<div class="feature">
+<h3>✓ Marketing Tips</h3>
+<p>Get practical strategies to increase sales.</p>
+</div>
 
-            <button type="submit" id="submitBtn" class="submit-btn">Submit Assignment</button>
+<div class="feature">
+<h3>✓ FREE Recommendations</h3>
+<p>Receive expert suggestions with no obligation.</p>
+</div>
 
-        </form>
-    </main>
+</div>
 
-    <footer>
-        &copy; 2026 Instructor Portal. All rights reserved.
-    </footer>
+</div>
 
-    <script>
-        // File selection display text
-        const fileInput = document.getElementById('fileUpload');
-        const fileText = document.getElementById('fileText');
+<div class="right">
 
-        fileInput.addEventListener('change', function(e) {
-            const fileName = e.target.files[0] ? e.target.files[0].name : 'Drag and drop your file here, or click to browse';
-            fileText.innerText = 'Selected file: ' + fileName;
-        });
+<div class="form-box">
 
-        // AJAX Form Submission (Works seamlessly on GitHub Pages)
-        const form = document.getElementById('assignmentForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const statusAlert = document.getElementById('statusAlert');
+<h2>Book My Free Store Review</h2>
 
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
+<p>Fill in your details below.</p>
 
-            // Indicate loading state
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'Submitting... Please wait...';
-            statusAlert.style.display = 'none';
+<form action="#" method="POST">
 
-            const formData = new FormData(form);
+<input type="text" placeholder="Full Name" required>
 
-            fetch('https://formsubmit.co/ajax/awotideoluwaseun@gmail.com', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                statusAlert.className = 'alert alert-success';
-                statusAlert.innerText = 'Success! Your assignment has been submitted successfully.';
-                statusAlert.style.display = 'block';
+<input type="email" placeholder="Email Address" required>
 
-                form.reset();
-                fileText.innerText = 'Drag and drop your file here, or click to browse';
-            })
-            .catch(error => {
-                statusAlert.className = 'alert alert-error';
-                statusAlert.innerText = 'Oops! Something went wrong. Please check your network and try again.';
-                statusAlert.style.display = 'block';
-            })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerText = 'Submit Assignment';
-            });
-        });
-    </script>
+<input type="text" placeholder="Store URL (Shopify, Etsy, Wix...)" required>
+
+<textarea placeholder="Tell me about your store or your biggest challenge..."></textarea>
+
+<button type="submit">
+📈 Book My Free Store Review
+</button>
+
+</form>
+
+<p class="note">
+I'll review your store and get back to you within 24 hours.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+© 2026 Your Business Name • Helping eCommerce Stores Grow Faster
+
+</div>
+
 </body>
 </html>
